@@ -9,8 +9,14 @@ def sum_divisible_in_range(low: int, high: int, k: int) -> int:
 
     Target Time Complexity: O(1)
     """
-    # TODO (Commit 3): Implement in O(1) time without looping over the range
-    pass
+    if low > high:
+        return 0
+    first = ((low + k - 1) // k) * k
+    last = (high // k) * k
+    if first > last:
+        return 0
+    count = (last - first) // k + 1
+    return count * (first + last) // 2
 
 
 def find_balance_point(weights: list[int]) -> int:
